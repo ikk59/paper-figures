@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Test / build caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+_qa/
+_work/
+.figure_kit/
+out/
+
+# Editors / OS
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+
+# Local secrets
+.env
+.env.*
+!.env.example

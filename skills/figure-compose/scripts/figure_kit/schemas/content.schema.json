@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:figure-kit:schemas:content",
+  "title": "figure-compose content.json",
+  "type": "object",
+  "required": ["schema_version", "story", "modules", "edges", "labels_exact", "annotations", "data_slots", "claims", "confirmed_by_user"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"type": "string", "const": "1.0"},
+    "story": {"type": "string", "minLength": 1},
+    "modules": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "label", "slot_id"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {"type": "string", "pattern": "^[A-Za-z_][A-Za-z0-9_.-]*$"},
+          "label": {"type": "string", "minLength": 1},
+          "detail": {"type": "string"},
+          "slot_id": {"type": "string"},
+          "items": {"type": "array", "items": {"type": "string"}},
+          "status": {"type": "string", "enum": ["verified", "user_provided", "illustrative", "needs_review", "unverified", "pending_venue"]},
+          "semantic_role": {"type": "string", "enum": ["primary_accent", "secondary_accent", "neutral", "warning"]},
+          "badge": {"type": "string"}
+        }
+      }
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "from", "to"],
+        "additionalProperties": true,
+        "properties": {
+          "id": {"type": "string"},
+          "from": {"type": "string"},
+          "to": {"type": "string"},
+          "label": {"type": "string"},
+          "kind": {"type": "string", "enum": ["arrow", "line", "dashed"]}
+        }
+      }
+    },
+    "labels_exact": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "annotations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "text"],
+        "additionalProperties": true,
+        "properties": {
+          "id": {"type": "string"},
+          "text": {"type": "string", "minLength": 1},
+          "slot_id": {"type": "string"},
+          "bbox": {"type": "array", "items": {"type": "number"}, "minItems": 4, "maxItems": 4},
+          "status": {"type": "string", "enum": ["verified", "user_provided", "illustrative", "needs_review", "unverified", "pending_venue"]}
+        }
+      }
+    },
+    "data_slots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "slot_id", "label"],
+        "additionalProperties": true,
+        "properties": {
+          "id": {"type": "string"},
+          "slot_id": {"type": "string"},
+          "label": {"type": "string", "minLength": 1},
+          "values": {"type": "array", "items": {"type": "number"}},
+          "unit": {"type": "string"},
+          "source": {"type": "string", "enum": ["user_provided", "illustrative", "none"]},
+          "status": {"type": "string", "enum": ["verified", "user_provided", "illustrative", "needs_review", "unverified", "pending_venue"]}
+        }
+      }
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "text", "source"],
+        "additionalProperties": true,
+        "properties": {
+          "id": {"type": "string"},
+          "text": {"type": "string", "minLength": 1},
+          "source": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "confirmed_by_user": {"type": "boolean"},
+    "source_refs": {"type": "array", "items": {"type": "object"}}
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "description": "Example profile for paper/report/PPT figure work: data charts via scientific-visualization; standard diagrams via the drawio skill; paper-grade structural figures, faithful redraws and template transfer via figure-redraw / figure-compose. Only figure-redraw and figure-compose are included in this repository.",
+  "skills": [
+    "project-docs",
+    "context-handoff",
+    "scientific-visualization",
+    "matplotlib",
+    "seaborn",
+    "drawio",
+    "figure-redraw",
+    "figure-compose"
+  ],
+  "mcp": []
+}

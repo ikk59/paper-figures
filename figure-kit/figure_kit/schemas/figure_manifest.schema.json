@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:figure-kit:schemas:figure_manifest",
+  "title": "figure-kit figure_manifest.json (field summary)",
+  "type": "object",
+  "required": ["schema_version", "figure_id", "title", "mode", "source_of_truth", "checksums", "objects", "data", "formulas", "assets", "venue", "checks", "tools"],
+  "properties": {
+    "schema_version": {"type": "string", "const": "1.0"},
+    "figure_id": {"type": "string", "minLength": 1},
+    "title": {"type": "string"},
+    "created_at": {"type": "string"},
+    "updated_at": {"type": "string"},
+    "mode": {"type": "string", "enum": ["redraw", "new", "compose", "edit"]},
+    "source_of_truth": {
+      "type": "object",
+      "required": ["primary", "method"],
+      "properties": {
+        "primary": {"type": "string"},
+        "build_script": {"type": ["string", "null"]},
+        "method": {"type": "string", "enum": ["script_rebuild", "gui_frozen"]}
+      }
+    },
+    "checksums": {
+      "type": "object",
+      "required": ["drawio", "last_generated_drawio_sha256", "files"],
+      "properties": {
+        "drawio": {"type": ["string", "null"]},
+        "last_generated_drawio_sha256": {"type": ["string", "null"]},
+        "files": {"type": "object", "additionalProperties": {"type": "string", "pattern": "^[0-9a-f]{64}$"}}
+      }
+    },
+    "objects": {"type": "array"},
+    "data": {
+      "type": "object",
+      "required": ["source", "sha256"],
+      "properties": {
+        "source": {"type": "string", "enum": ["user_provided", "illustrative", "none"]},
+        "transform": {"type": "array", "items": {"type": "string"}},
+        "sha256": {"type": ["string", "null"]},
+        "files": {"type": "array"}
+      }
+    },
+    "formulas": {"type": "array"},
+    "assets": {"type": "array"},
+    "styles": {"type": ["object", "null"]},
+    "layout": {"type": ["object", "null"]},
+    "content": {"type": ["object", "null"]},
+    "venue": {},
+    "checks": {
+      "type": "object",
+      "required": ["validator_version", "checked_at", "overall", "items"],
+      "properties": {
+        "validator": {"type": "string"},
+        "validator_version": {"type": "string"},
+        "checked_at": {"type": ["string", "null"]},
+        "overall": {"type": "string", "enum": ["pending", "pass", "fail"]},
+        "items": {"type": "array"}
+      }
+    },
+    "tools": {"type": "object"},
+    "exports": {"type": "array"},
+    "template": {"type": "object"}
+  }
+}
