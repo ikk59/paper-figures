@@ -35,14 +35,43 @@ REQUIRED = [
     "skills/figure-compose/scripts/compose_tools.py", "skills/figure-compose/scripts/fig_cli.py",
     "skills/figure-compose/scripts/figure_kit/__init__.py",
     "scripts/sync-figure-kit.ps1",
+    "scripts/build_examples.py",
+    "examples/README.md",
+    "examples/minimal-api/README.md", "examples/minimal-api/build.py",
+    "examples/minimal-api/assets/icon_pipeline.svg",
+    "examples/paper-framework/README.md", "examples/paper-framework/src/build.py",
+    "examples/paper-framework/src/formulas.json", "examples/paper-framework/src/labels.json",
+    "examples/paper-framework/data/bars.json", "examples/paper-framework/data/matrix.json",
+    "examples/report-template/README.md", "examples/report-template/build.py",
+    "examples/report-template/reference/brief.md",
+    "examples/report-template/contracts/style_tokens.json",
+    "examples/report-template/contracts/layout_skeleton.json",
+    "examples/report-template/contracts/content.json",
+    "examples/report-template/review/defects.json",
+    "examples/report-template/review/preserve_revision.json",
+    "docs/previews/minimal-api.png", "docs/previews/paper-framework.png",
+    "docs/previews/report-template.png",
 ]
 
 FORBIDDEN_SUFFIXES = {
     ".png", ".jpg", ".jpeg", ".gif", ".webp", ".pdf", ".drawio", ".pyc", ".pyo",
     ".zip", ".tar", ".gz", ".whl", ".exe", ".dll", ".so", ".dylib",
 }
+# Curated previews rebuilt from the synthetic examples by scripts/build_examples.py --previews.
+# Every other binary/generated artifact remains rejected by FORBIDDEN_SUFFIXES.
+ALLOWED_PREVIEWS = {
+    "docs/previews/minimal-api.png",
+    "docs/previews/paper-framework.png",
+    "docs/previews/report-template.png",
+}
 FORBIDDEN_DIR_NAMES = {".venv", "venv", "__pycache__", "_qa", "_work", ".figure_kit", "node_modules", ".pytest_cache"}
 ALLOWED_SKILLS = {"figure-redraw", "figure-compose"}
+ALLOWED_EXAMPLES = {"minimal-api", "paper-framework", "report-template"}
+EXAMPLE_FORBIDDEN_DIRS = {"exports", "out"}
+EXAMPLE_FORBIDDEN_FILES = {
+    "figure_manifest.json", "contracts_report.json", "final_check.json",
+    "transfer_quality_report.json", "variants.json",
+}
 FORBIDDEN_TEXT = [
     (re.compile(r"agent-toolbox", re.I), "old toolbox name"),
     (re.compile(r"workflow-assets", re.I), "local workflow-assets reference"),
@@ -88,10 +117,15 @@ def main(argv: list[str] | None = None) -> int:
             rels.append(rel)
             if p.name in FORBIDDEN_DIR_NAMES:
                 errors.append(f"forbidden cache/workspace artifact: {rel}")
-            if p.suffix.lower() in FORBIDDEN_SUFFIXES:
+            if p.suffix.lower() in FORBIDDEN_SUFFIXES and rel not in ALLOWED_PREVIEWS:
                 errors.append(f"binary/generated artifact not allowed in public source tree: {rel}")
             if p.name.upper().startswith("LICENSE") and rel not in LICENSE_FILES:
                 errors.append(f"unexpected license file: {rel}")
+            if rel in ALLOWED_PREVIEWS:
+                if p.read_bytes()[:8] != b"\x89PNG\r\n\x1a\n":
+                    errors.append(f"whitelisted preview is not a PNG file: {rel}")
+                files_scanned += 1
+                continue
             if rel == SELF_REL:
                 continue
             try:
@@ -110,9 +144,27 @@ def main(argv: list[str] | None = None) -> int:
             if not (root / rel).is_file():
                 errors.append(f"required file missing: {rel}")
 
-        for top in ("examples", "figure-kit/examples"):
-            if (root / top).exists():
-                errors.append(f"examples directory must be newly authored and explicit; unexpected: {top}")
+        if (root / "figure-kit/examples").exists():
+            errors.append("examples directory must live at repository root, unexpected: figure-kit/examples")
+        examples_dir = root / "examples"
+        if examples_dir.exists():
+            if not examples_dir.is_dir() or not (examples_dir / "README.md").is_file():
+                errors.append("examples directory must include README.md")
+            else:
+                actual_examples = sorted(p.name for p in examples_dir.iterdir() if p.is_dir())
+                if actual_examples != sorted(ALLOWED_EXAMPLES):
+                    errors.append(f"unexpected examples in public package: {actual_examples}")
+                for ex in actual_examples:
+                    ex_dir = examples_dir / ex
+                    if not (ex_dir / "README.md").is_file():
+                        errors.append(f"example missing README.md: examples/{ex}")
+                    for bad_dir in sorted(EXAMPLE_FORBIDDEN_DIRS):
+                        if (ex_dir / bad_dir).exists():
+                            errors.append(f"generated directory not allowed in example source: examples/{ex}/{bad_dir}")
+                    for gen in sorted(ex_dir.rglob("*")):
+                        if gen.is_file() and gen.name in EXAMPLE_FORBIDDEN_FILES:
+                            errors.append(f"generated artifact not allowed in example source: "
+                                          f"{gen.relative_to(root).as_posix()}")
         skills_dir = root / "skills"
         if skills_dir.is_dir():
             actual = sorted(p.name for p in skills_dir.iterdir() if p.is_dir())

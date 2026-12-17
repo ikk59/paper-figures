@@ -130,7 +130,8 @@ What the suite covers:
 - `run_micro_edit_tests.py` — synthetic project built from source files; label override, image-slot replacement (`fit=cover`), formula source update and data-driven bar values; rebuild, crops, full checks, README/manifest updates and rollback.
 - `run_compose_tests.py` — synthetic fixture covering brief gate, contract validation, style board, wireframe, three variants, defects/preserve-revision evidence, finalize and quality report.
 - `run_standalone_skill_tests.py` — copies each skill directory to a temp location with no repository `PYTHONPATH`, checks `LICENSE` and vendored `figure_kit`, runs doctor and a compose finalize + check flow using only the copied skill.
-- `run_public_hygiene.py` — rejects binary/generated artifacts, private paths, internal references, stray licenses and unexpected skills/examples.
+- `run_examples_tests.py` — builds the three synthetic examples through `scripts/build_examples.py` in a temp directory and validates manifests, checks, contracts and the report-template quality report.
+- `run_public_hygiene.py` — rejects binary/generated artifacts (except the three whitelisted `docs/previews/*.png`), private paths, internal references, stray licenses and unexpected skills/examples/generated example artifacts.
 
 All fixtures are synthetic and created in temporary directories. Full acceptance is not satisfied when draw.io is missing; in that case only the core/structural tier can be claimed.
 

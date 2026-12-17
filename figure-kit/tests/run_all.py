@@ -25,6 +25,7 @@ TESTS = [
     "run_micro_edit_tests.py",
     "run_compose_tests.py",
     "run_standalone_skill_tests.py",
+    "run_examples_tests.py",
 ]
 
 

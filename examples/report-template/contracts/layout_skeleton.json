@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "name": "Two-stage rain-garden report flow (synthetic)",
+  "canvas": {
+    "width": 960,
+    "height": 540,
+    "unit": "px",
+    "venue": "report/PPT (16:9)",
+    "background": "#FAF8F3"
+  },
+  "panels": [
+    {"id": "panel_header", "bbox": [40, 24, 880, 64], "role": "title", "reading_order": 1, "capacity": 1, "resizable": false},
+    {"id": "panel_left", "bbox": [40, 112, 400, 392], "role": "stage", "title": "1 · Intake", "reading_order": 2, "capacity": 2},
+    {"id": "panel_right", "bbox": [480, 112, 440, 392], "role": "stage", "title": "2 · Triage and close-out", "reading_order": 3, "capacity": 3}
+  ],
+  "slots": [
+    {"id": "slot_title", "panel_id": "panel_header", "type": "text", "bbox": [56, 34, 848, 44], "max_items": 1, "max_chars": 140, "required": true},
+    {"id": "slot_request", "panel_id": "panel_left", "type": "node", "bbox": [64, 168, 352, 96], "max_items": 1, "max_chars": 150, "aspect": 3.67, "required": true},
+    {"id": "slot_inbox", "panel_id": "panel_left", "type": "node", "bbox": [64, 296, 352, 96], "max_items": 1, "max_chars": 150, "aspect": 3.67, "required": true},
+    {"id": "slot_check", "panel_id": "panel_right", "type": "node", "bbox": [504, 160, 392, 84], "max_items": 1, "max_chars": 150, "aspect": 4.67, "required": true},
+    {"id": "slot_repair", "panel_id": "panel_right", "type": "node", "bbox": [504, 262, 392, 84], "max_items": 1, "max_chars": 150, "aspect": 4.67, "required": true},
+    {"id": "slot_close", "panel_id": "panel_right", "type": "node", "bbox": [504, 374, 392, 96], "max_items": 1, "max_chars": 150, "aspect": 4.08, "required": true}
+  ],
+  "flow": [
+    {"id": "f1", "from": "slot_request", "to": "slot_inbox", "kind": "arrow"},
+    {"id": "f2", "from": "slot_inbox", "to": "slot_check", "kind": "arrow"},
+    {"id": "f3", "from": "slot_check", "to": "slot_repair", "kind": "arrow"},
+    {"id": "f4", "from": "slot_repair", "to": "slot_close", "kind": "arrow"}
+  ],
+  "constraints": {"canvas_size": [960, 540], "margin": 24, "grid": 8, "min_font_pt": 10},
+  "source_refs": [
+    {
+      "ref": "reference/B_layout.svg (synthetic illustrative anchor)",
+      "lends": ["two-stage left-to-right flow", "reading order", "panel proportions"],
+      "does_not_lend": ["colors", "typography", "text"],
+      "use": "layout skeleton only"
+    }
+  ]
+}

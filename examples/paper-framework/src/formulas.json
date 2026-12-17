@@ -1,0 +1,11 @@
+[
+  {
+    "id": "score",
+    "source": "\\hat{y} = f_\\theta(x), \\qquad s = \\sigma(\\hat{y})",
+    "width": 300,
+    "height": 46,
+    "fontsize": 14,
+    "status": "needs_review",
+    "note": "Synthetic illustrative scoring equation authored for this example; verify before reuse."
+  }
+]

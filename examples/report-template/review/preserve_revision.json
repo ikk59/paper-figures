@@ -1,0 +1,23 @@
+{
+  "preserve": [
+    {
+      "id": "P1",
+      "item": "Palette roles, 16:9 geometry and panel reading order",
+      "evidence": "contracts/style_tokens.json; contracts/layout_skeleton.json; out/style_board.png"
+    },
+    {
+      "id": "P2",
+      "item": "All module labels and details from content.json",
+      "evidence": "contracts/content.json; review/contracts_report.json"
+    }
+  ],
+  "revisions": [
+    {
+      "kind": "note",
+      "target": "m_title",
+      "value": "Synthetic illustrative example — confirmation gates simulated",
+      "note": "Example metadata shown as the title detail; not a real report claim."
+    }
+  ],
+  "selected_variant": "v1"
+}

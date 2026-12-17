@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "story": "Rain-garden issue reports move from intake to triage and close-out through one reviewed flow.",
+  "modules": [
+    {"id": "m_title", "label": "Rain-garden service workflow", "detail": "Synthetic illustrative example — confirmation gates simulated", "slot_id": "slot_title", "status": "illustrative", "semantic_role": "neutral"},
+    {"id": "m_request", "label": "Report an issue", "detail": "Photo, location and date", "slot_id": "slot_request", "badge": "1", "status": "illustrative", "semantic_role": "primary_accent"},
+    {"id": "m_inbox", "label": "Inspection inbox", "detail": "Duplicate reports are merged", "slot_id": "slot_inbox", "badge": "2", "status": "illustrative", "semantic_role": "primary_accent"},
+    {"id": "m_check", "label": "Field check", "detail": "Drainage and moisture review", "slot_id": "slot_check", "badge": "3", "status": "illustrative", "semantic_role": "secondary_accent"},
+    {"id": "m_repair", "label": "Maintenance task", "detail": "Crew assigned with due date", "slot_id": "slot_repair", "badge": "4", "status": "illustrative", "semantic_role": "warning"},
+    {"id": "m_close", "label": "Close-out summary", "detail": "Published in the monthly report", "slot_id": "slot_close", "badge": "5", "status": "illustrative", "semantic_role": "primary_accent"}
+  ],
+  "edges": [
+    {"id": "e1", "from": "m_request", "to": "m_inbox", "kind": "arrow"},
+    {"id": "e2", "from": "m_inbox", "to": "m_check", "kind": "arrow"},
+    {"id": "e3", "from": "m_check", "to": "m_repair", "kind": "arrow"},
+    {"id": "e4", "from": "m_repair", "to": "m_close", "kind": "arrow"}
+  ],
+  "labels_exact": [
+    "Rain-garden service workflow",
+    "Synthetic illustrative example — confirmation gates simulated",
+    "Report an issue",
+    "Photo, location and date",
+    "Inspection inbox",
+    "Duplicate reports are merged",
+    "Field check",
+    "Drainage and moisture review",
+    "Maintenance task",
+    "Crew assigned with due date",
+    "Close-out summary",
+    "Published in the monthly report"
+  ],
+  "annotations": [],
+  "data_slots": [],
+  "claims": [
+    {"id": "c1", "text": "The diagram is a synthetic process illustration authored for the paper-figures example.", "source": "synthetic example fixture"}
+  ],
+  "confirmed_by_user": true
+}

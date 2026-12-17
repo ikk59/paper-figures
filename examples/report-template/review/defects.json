@@ -1,0 +1,37 @@
+{
+  "case": "report-template synthetic example",
+  "how_reviewed": "Example author inspected the generated style board, wireframe and variant exports in a scratch build; bbox coordinates are in 960x540 page space.",
+  "rounds": [
+    {
+      "round": 1,
+      "artifacts": ["out/style_board.png", "out/wireframe.png", "out/v1.png", "out/v2.png", "out/v3.png"],
+      "defects": [
+        {
+          "id": "D1",
+          "variant": "v2",
+          "severity": "minor",
+          "bbox": [484, 160, 392, 84],
+          "finding": "The quiet outline variant gives the field-check step less visual emphasis than the intake cards.",
+          "evidence": "out/v2.png compared with out/v1.png.",
+          "action": "reject",
+          "status": "resolved",
+          "resolution": "v2 not selected; v1 keeps semantic borders, badges and role colors."
+        },
+        {
+          "id": "D2",
+          "variant": "v1",
+          "severity": "minor",
+          "bbox": [64, 168, 352, 96],
+          "finding": "The request detail wraps to a short line inside its card while staying inside the slot bounds.",
+          "evidence": "out/v1.png and exports/figure.png.",
+          "action": "preserve",
+          "status": "accepted",
+          "resolution": "Kept; text stays legible and inside the slot bbox."
+        }
+      ]
+    }
+  ],
+  "critical_defects_found": 0,
+  "selected_variant": "v1",
+  "selection_reason": "v1 preserves the declared role colors, reading order, exact labels and badge-led flow."
+}

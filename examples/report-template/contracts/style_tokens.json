@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "name": "Rain-garden report style (synthetic)",
+  "color_roles": {
+    "background": "#FAF8F3",
+    "primary_accent": "#17324D",
+    "secondary_accent": "#A45A00",
+    "neutral": "#222B33",
+    "warning": "#8F2D3F"
+  },
+  "palette": [
+    {"name": "Paper", "hex": "#FAF8F3", "role": "background"},
+    {"name": "Deep blue", "hex": "#17324D", "role": "primary_accent"},
+    {"name": "Amber", "hex": "#A45A00", "role": "secondary_accent"},
+    {"name": "Ink", "hex": "#222B33", "role": "neutral"},
+    {"name": "Brick", "hex": "#8F2D3F", "role": "warning"}
+  ],
+  "fonts": {
+    "family": "Arial",
+    "fallbacks": ["Helvetica", "Liberation Sans", "DejaVu Sans"],
+    "sizes": {"title": 24, "heading": 16, "body": 13, "label": 12, "caption": 10.5},
+    "weights": {"title": "bold", "heading": "bold", "body": "normal", "label": "bold", "caption": "normal"}
+  },
+  "lines": {"width": 1.2, "thin": 0.8, "heavy": 1.8, "dash": "4 3"},
+  "shapes": {"corner_radius": 10, "rounded": true, "stroke_width": 1.2},
+  "arrows": {"style": "block", "size": 6, "dashed": false},
+  "spacing": {"grid": 8, "padding": 14, "gap": 16, "safe_margin": 24},
+  "texture": {"style": "flat", "gradient": false, "shadow": false},
+  "accessibility": {
+    "text_roles": ["neutral"],
+    "graphical_roles": ["primary_accent", "secondary_accent"],
+    "text_contrast_min": 4.5,
+    "graphic_contrast_min": 3.0,
+    "grayscale_delta_l_min": 15,
+    "extra_pairs": [
+      {"fg_role": "warning", "bg_role": "background", "kind": "graphical"}
+    ]
+  },
+  "source_refs": [
+    {
+      "id": "A",
+      "ref": "reference/A_palette.svg (synthetic illustrative anchor)",
+      "lends": ["color_roles", "palette", "flat texture"],
+      "does_not_lend": ["layout", "icons", "text", "marks"],
+      "use": "palette and color roles only"
+    }
+  ],
+  "do_not_borrow": ["photos", "shadows", "gradients", "third-party icons"]
+}

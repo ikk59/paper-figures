@@ -1,0 +1,15 @@
+{
+  "title": "Illustrative state matrix",
+  "rows": ["1", "2", "3", "4"],
+  "cols": ["A", "B", "C", "D"],
+  "values": [
+    [0, 2, 1, 0],
+    [1, 3, 2, 1],
+    [0, 1, 2, 3],
+    [1, 0, 1, 2]
+  ],
+  "palette": ["#E8EEF4", "#B7CDE0", "#5E93BC", "#1F4E79"],
+  "panel": {"x": 86, "y": 432, "w": 198, "h": 138},
+  "grid": {"label_x": 131, "grid_x": 151, "grid_y": 474, "cell": 18, "gap": 4},
+  "note": "Synthetic 4x4 matrix of illustrative categorical states (0-3); not experimental data."
+}

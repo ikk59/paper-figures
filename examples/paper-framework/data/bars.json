@@ -1,0 +1,9 @@
+{
+  "title": "Illustrative review scores",
+  "labels": ["S1", "S2", "S3", "S4", "S5"],
+  "values": [0.42, 0.71, 0.58, 0.86, 0.63],
+  "max_value": 1.0,
+  "panel": {"x": 540, "y": 248, "w": 268, "h": 136},
+  "plot": {"label_x": 552, "bar_x": 590, "max_width": 190, "top": 280, "row_h": 12, "gap": 6},
+  "note": "Synthetic illustrative values authored for the paper-figures example; not experimental data."
+}
